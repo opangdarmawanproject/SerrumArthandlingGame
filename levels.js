@@ -1,0 +1,38 @@
+const checks=(title,desc,label,pos,stand,options,correct,hint)=>({type:'checks',title,desc,label,pos,stand,options,correct,hint});
+const sequence=(title,desc,label,pos,stand,options,correct,hint)=>({type:'sequence',title,desc,label,pos,stand,options,correct,hint});
+const adjust=(type,title,desc,label,pos,stand,hint,params={})=>({type,title,desc,label,pos,stand,hint,...params});
+export const campaign=[
+{id:'white',name:'Galeri White Cube',english:'WHITE CUBE',subtitle:'Pameran seni rupa',color:'#c6bba6',medal:'Precision Installer',art:'Lukisan, gambar abstrak, patung perunggu',icon:'▧',start:[0,7.5,.32]},
+{id:'archive',name:'Museum Arsip',english:'ARCHIVE MUSEUM',subtitle:'Narasi dan memori',color:'#ba8751',medal:'Archive Guardian',art:'Fotografi, dokumen, poster, keramik, manuskrip',icon:'▤',start:[0,8,0],missions:[
+checks('Dokumentasikan kondisi arsip','Catat kondisi sebelum membuka dan memajang material kertas.','Konservasi arsip',[-8.1,6],[-6.2,6],['Periksa lipatan dan sobekan','Foto kondisi awal','Catat nomor inventaris','Tempel selotip langsung pada dokumen'],[0,1,2],'Pilih inspeksi, dokumentasi dan nomor inventaris.'),
+sequence('Susun kronologi pameran','Susun empat arsip berdasarkan tanggal pada label, dari paling awal.','Linimasa sejarah',[-5.6,-9.5],[-5.6,-7.2],['1986 — Surat undangan','1954 — Foto studio','2008 — Poster pameran','1972 — Katalog lama'],[1,3,0,2],'1954, 1972, 1986, 2008.'),
+adjust('measure','Atur ketinggian foto','Briefing: pusat seri fotografi berada 145 cm dari lantai.','Seri fotografi',[0,-9.45],[0,-7.2],'Geser sampai 145 cm.',{target:145,initial:123}),
+adjust('sculpture','Amankan keramik dalam vitrin','Posisikan replika keramik di tengah alas dudukan, orientasinya menghadap pengunjung.','Vitrin keramik',[5,0],[5,2.0],'Offset 0 dan arah 0 derajat.'),
+adjust('light','Gunakan sorot lembut pada arsip','Atur sorot visual sesuai briefing simulasi: pusat 0%, bukaan 55%.','Dokumen berbingkai',[7,-9.4],[7,-7.2],'Fokus 0% dan bukaan 55%.',{targetWidth:55,initialWidth:90}),
+checks('Inspeksi museum','Cek stabilitas vitrin, kecocokan label, dan sirkulasi.','Meja kurator',[8,6],[6.3,6],['Pastikan vitrin tertutup','Cocokkan tanggal dan nomor karya','Pastikan jalur jelas','Abaikan kondisi kertas'],[0,1,2],'Vitrin, label, dan jalur harus diperiksa.')
+]},
+{id:'warehouse',name:'Gudang Instalasi',english:'INDUSTRIAL HALL',subtitle:'Skala, material dan ruang',color:'#c08052',medal:'Installation Specialist',art:'Tekstil, assemblage, instalasi geometrik, relief logam',icon:'⬡',start:[0,8,0],missions:[
+checks('Rencanakan rute pemindahan','Sebelum menata karya besar, cek kondisi, jalur dan pembagian peran.','Pos briefing',[-8,6],[-6.2,6],['Periksa rute dan lebar ruang','Periksa kondisi komponen','Koordinasikan tim dan metode angkat','Angkat sendiri tanpa pemeriksaan'],[0,1,2],'Tiga langkah pertama merupakan persiapan yang diperlukan.'),
+sequence('Rakit modul assemblage','Ikuti urutan simulasi perakitan modul yang telah disetujui.','Peti modul',[-8,-1.6],[-6.1,-1.6],['Periksa hasil pemasangan','Susun komponen sesuai gambar','Cocokkan komponen dengan daftar','Kunci penempatan sesuai instruksi teknisi'],[2,1,3,0],'Cocokkan, susun, kunci, lalu inspeksi.'),
+adjust('spacing','Sisakan jalur sirkulasi','Simulasi denah: atur lebar jalur antara modul menjadi 180 cm sesuai briefing.','Instalasi modular',[0,-2],[0,.6],'Atur 180 cm (toleransi 5 cm).',{target:180,min:90,max:250,initial:110}),
+adjust('level','Ratakan panel tekstil','Atur kemiringan panel tekstil sesuai garis acuan horizontal.','Tekstil gantung',[-4.5,-9.45],[-4.5,-7.25],'Kemiringan 0 derajat.'),
+adjust('sculpture','Orientasikan assemblage','Atur offset ke pusat alas dan orientasi 30° sesuai arah pandang yang ditentukan.','Karya assemblage',[6.5,1],[6.5,3.2],'Offset 0 cm dan orientasi 30 derajat.',{targetRotation:30}),
+checks('Inspeksi instalasi','Cek stabilitas tiap sambungan dan area bebas rintangan.','Pos inspeksi',[8,6],[6.1,6],['Pastikan komponen stabil','Cek label dan titik pembatas','Pastikan tidak ada alat tertinggal','Biarkan kabel menghalangi jalur'],[0,1,2],'Stabilitas, pembatas, dan area bersih.')
+]},
+{id:'media',name:'Galeri Multimedia',english:'MEDIA LAB',subtitle:'Cahaya, gambar dan teknologi',color:'#60bacb',medal:'Media Art Technician',art:'Video art, proyeksi, layar LED, seni cahaya, karya interaktif',icon:'◉',start:[0,8,0],missions:[
+checks('Siapkan instalasi digital','Periksa aset digital, perangkat, dan area pemasangan sesuai instruksi teknisi.','Meja kontrol',[-8,6],[-6.2,6],['Cocokkan file yang diputar','Periksa kondisi perangkat','Rencanakan jalur kabel aman','Hidupkan perangkat yang rusak'],[0,1,2],'Pilih file, kondisi perangkat, dan jalur kabel.'),
+adjust('level','Ratakan bidang proyeksi','Atur kemiringan bidang proyeksi agar gambar tidak miring.','Proyeksi sinematik',[-5,-9.4],[-5,-7.1],'Atur kemiringan sekitar 0°.'),
+adjust('light','Fokuskan citra proyektor','Sesuaikan pusat citra 0% dan bukaan 80% pada layar.','Layar proyeksi',[-5,-9.35],[-5,-7.1],'Fokus 0%, bukaan 80%.',{targetWidth:80,initialWidth:44}),
+adjust('spacing','Atur jarak penonton','Atur batas simulasi penonton 220 cm dari modul layar interaktif.','Layar interaktif',[4.8,-1],[4.8,1.55],'Atur jarak 220 cm.',{target:220,min:100,max:300,initial:140}),
+sequence('Jalankan uji tayang','Lakukan uji sistem dalam urutan yang sesuai dengan briefing.','Panel digital',[6.9,-9.45],[6.9,-7.1],['Periksa gambar dan audio uji','Simpan status siap tayang','Cocokkan versi file','Jalankan uji pemutaran'],[2,3,0,1],'Cocokkan versi, uji pemutaran, periksa hasil, simpan.'),
+checks('Inspeksi galeri digital','Pastikan layar, rute, pelindung kabel, dan informasi pengunjung siap.','Meja teknisi',[8,6],[6.1,6],['Layar menampilkan konten benar','Jalur kabel tidak mengganggu','Label penggunaan tersedia','Abaikan gangguan pemutaran'],[0,1,2],'Konten, jalur kabel, dan panduan pengunjung.')
+]},
+{id:'garden',name:'Taman Seni Publik',english:'SCULPTURE GARDEN',subtitle:'Seni di ruang terbuka',color:'#93bd82',medal:'Public Art Master',art:'Mural, mosaik, patung monumental, keramik, seni kinetik',icon:'✤',start:[0,8,0],missions:[
+checks('Survei lokasi luar ruang','Periksa rencana penempatan karya, kondisi cuaca dan jalur publik sebelum kerja.','Pos survei',[-8,6],[-6.2,6],['Periksa permukaan dan akses','Perhatikan kondisi cuaca','Rencanakan zona kerja dan pengunjung','Abaikan jalur darurat'],[0,1,2],'Periksa permukaan, cuaca, dan zonasi.'),
+adjust('measure','Tandai sumbu mural','Briefing: pasang garis pusat mural di tinggi 170 cm.','Dinding mural',[-5.8,-9.4],[-5.8,-7.1],'Tinggi garis 170 cm.',{target:170,initial:130}),
+adjust('sculpture','Tata patung monumental','Pusatkan patung virtual di alas dan atur hadap 45° sesuai briefing.','Patung monumental',[5.3,.5],[5.3,3.1],'Offset 0 cm, sudut 45 derajat.',{targetRotation:45}),
+adjust('spacing','Atur zona aman publik','Tentukan jarak pembatas 200 cm dari instalasi kinetik pada simulasi denah.','Karya kinetik',[-5,-.5],[-5,1.9],'Jarak pembatas 200 cm.',{target:200,min:80,max:260,initial:120}),
+sequence('Susun panel mosaik','Susun panel motif sesuai nomor: 1, 2, 3, 4 dari kiri.','Mosaik taman',[6.3,-9.4],[6.3,-7.1],['Panel 3 — motif air','Panel 1 — motif tanah','Panel 4 — motif langit','Panel 2 — motif daun'],[1,3,0,2],'1 tanah, 2 daun, 3 air, 4 langit.'),
+checks('Inspeksi akhir festival','Pastikan karya, jalur publik, label dan pembatas selesai sebelum pembukaan.','Pos pembukaan',[8,6],[6.1,6],['Periksa karya dan pembatas','Cek kebersihan area','Pastikan informasi karya terbaca','Biarkan peralatan di jalur publik'],[0,1,2],'Pembatas, kebersihan dan informasi karya.')
+]}
+];
